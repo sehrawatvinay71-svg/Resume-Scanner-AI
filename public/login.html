@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Login</title>
+  </head>
+
+  <body>
+    <h1>Login</h1>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Enter email" required />
+
+      <br /><br />
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter password"
+        required
+      />
+
+      <br /><br />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p id="message"></p>
+
+    <a href="/register.html">Create account</a>
+
+    <script>
+      const form = document.getElementById("loginForm");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        const response = await fetch("/login", {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json",
+          },
+
+          body: JSON.stringify({
+            email,
+            password,
+          }),
+        });
+
+        const data = await response.json();
+
+        document.getElementById("message").innerText = data.message;
+      });
+    </script>
+  </body>
+</html>

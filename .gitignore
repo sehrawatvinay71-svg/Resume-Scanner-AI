@@ -1,0 +1,11 @@
+node_modules/
+client/node_modules/
+client/dist/
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+python-service/.pytest_cache/
+python-service/.mypy_cache/
+python-service/models/*.zip

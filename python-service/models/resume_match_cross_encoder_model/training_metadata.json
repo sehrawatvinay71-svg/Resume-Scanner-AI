@@ -1,0 +1,25 @@
+{
+  "base_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "model_type": "cross_encoder_regression",
+  "max_sequence_length": 512,
+  "target_column": "ai_match_score",
+  "training_label_range": [
+    0.0,
+    1.0
+  ],
+  "returned_score_range": [
+    0.0,
+    100.0
+  ],
+  "input_order": [
+    "job_input",
+    "resume_input"
+  ],
+  "test_metrics": {
+    "mae": 6.498396396636963,
+    "rmse": 9.097646186662532,
+    "r2": 0.8302801847457886
+  },
+  "split_seed": 42,
+  "epochs": 3
+}
